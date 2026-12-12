@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI × UX: App to Web — Arindam Sanyal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#ffffff;--s1:#fafafa;--fg:#0c0c0c;--fg2:#5c5c5c;--fg3:#8f8f8f;--border:#e4e4e4;--accent:#e5261f;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Inter',sans-serif;--px:clamp(16px,4vw,40px);--mw:1240px;--ease:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit}img{display:block;max-width:100%}.wrap{max-width:var(--mw);margin:0 auto;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+#nav{position:fixed;inset:0 0 auto;z-index:99;padding:0;border-bottom:1px solid transparent;background:rgba(255,255,255,.9);backdrop-filter:blur(12px)}
+.nav-inner{max-width:var(--mw);margin:0 auto;padding:18px var(--px);display:flex;align-items:center;justify-content:space-between;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:-.2px}.logo .sq{width:10px;height:10px;background:var(--accent)}.nav-links{display:flex;align-items:center;gap:24px}.nav-links a{font-size:13px;color:var(--fg2)}.nav-links a.cta{color:var(--accent);font-weight:600}
+.section-nav{position:sticky;top:59px;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);overflow-x:auto}.sn-inner{max-width:var(--mw);margin:0 auto;padding:0 var(--px);display:flex}.sn-inner a{font-size:12px;color:var(--fg3);padding:11px 14px;white-space:nowrap;border-bottom:2px solid transparent}.sn-inner a.active{color:var(--accent);border-bottom-color:var(--accent)}
+.cs-hero{padding:120px 0 64px;border-bottom:1px solid var(--border)}.cs-hero-inner{max-width:var(--mw);margin:0 auto;padding:0 var(--px)}.cs-label{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent);margin-bottom:24px}.cs-hero-title{font-size:clamp(42px,6vw,82px);font-weight:700;line-height:1;letter-spacing:-3px}
+.cs-hero-stats{border-bottom:1px solid var(--border)}.cs-hero-stats-inner{max-width:var(--mw);margin:0 auto;padding:28px var(--px);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.cs-stat{padding:20px 0;padding-right:24px}.cs-stat-k{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:6px}.cs-stat-v{font-size:13px;font-weight:500;line-height:1.35}.cs-stat-s{font-size:12px;color:var(--fg2);margin-top:1px}
+.cs-context{padding:72px 0;border-bottom:1px solid var(--border)}.cs-context-inner{max-width:var(--mw);margin:0 auto;padding:0 var(--px);display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}.cs-context-label{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent);padding-top:8px}.cs-context-text{font-size:clamp(20px,2.3vw,27px);font-style:italic;line-height:1.55;color:var(--fg)}
+.cs-impact-section{border-bottom:1px solid var(--border)}.cs-impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}.cs-metric{background:var(--s1);padding:36px 28px;display:flex;flex-direction:column;gap:8px}.cs-metric-num{font-size:clamp(44px,5vw,70px);font-weight:700;line-height:1;letter-spacing:-2px}.cs-metric-num b{color:var(--accent)}.cs-metric-label{font-size:13px;font-weight:500;color:var(--fg2);line-height:1.4;max-width:180px}.cs-impact-meta{max-width:var(--mw);margin:0 auto;padding:28px var(--px);display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.cs-meta-lbl{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:8px}.cs-meta-item{font-size:13px;color:var(--fg2);line-height:1.6;padding-left:12px;position:relative;margin-bottom:2px}.cs-meta-item::before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.cs-sections{max-width:var(--mw);margin:0 auto;padding:0 var(--px)}.cs-section{padding:64px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}.cs-sec-label{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent);padding-top:4px;line-height:1.4}.cs-intro{font-size:15px;color:var(--fg2);line-height:1.8;margin-bottom:24px}.cs-role-list{display:flex;flex-direction:column}.cs-role-item{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.06)}.cs-role-item:last-child{border-bottom:none}.cs-role-title{font-size:13px;font-weight:600;color:var(--fg)}.cs-role-desc{font-size:13px;color:var(--fg2);line-height:1.7}
+.cs-stat-callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cs-stat-callout{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:24px 20px}.cs-stat-callout-num{font-size:44px;font-weight:700;letter-spacing:-2px;line-height:1;margin-bottom:8px;color:var(--fg)}.cs-stat-callout-label{font-size:13px;font-weight:500;color:var(--fg2);line-height:1.4}
+.cs-lens-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cs-lens{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:20px 16px}.cs-lens-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px;background:#fff}.cs-lens-title{font-size:13px;font-weight:600;color:var(--fg);margin-bottom:6px}.cs-lens-q{font-size:12px;color:var(--fg2);line-height:1.55}
+.cs-outcomes-table{width:100%;border-collapse:collapse}.cs-outcomes-table th{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);padding:0 0 12px;text-align:left;border-bottom:1px solid var(--border)}.cs-outcomes-table td{font-size:13px;color:var(--fg2);padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05);line-height:1.5;vertical-align:top}.cs-outcomes-table td:first-child{color:var(--fg);font-weight:500;padding-right:24px;width:35%}.cs-outcome-val{font-size:15px;font-weight:700;color:var(--accent);padding-right:24px;width:25%}
+.cs-next-grid{display:flex;flex-direction:column}.cs-next-item{padding:20px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:baseline}.cs-next-item:last-child{border-bottom:none}.cs-next-num{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent)}.cs-next-title{font-size:14px;font-weight:600;color:var(--fg);margin-bottom:6px}.cs-next-body{font-size:13px;color:var(--fg2);line-height:1.65}
+.cs-bottom{max-width:var(--mw);margin:0 auto;padding:48px var(--px) 80px;display:flex;align-items:center;justify-content:space-between;gap:32px;border-top:1px solid var(--border)}
+.cs-prev-next a{font-size:13px;color:var(--fg2)}
+.cs-cta-full{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#fff;background:var(--accent);padding:14px 32px;border-radius:100px}
+footer{padding:24px var(--px);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--s1)}
+.fl,.fr{font-size:12px;color:var(--fg3)}
+@media(max-width:880px){.cs-hero-stats-inner{grid-template-columns:1fr 1fr}.cs-context-inner,.cs-section,.cs-impact-meta{grid-template-columns:1fr;gap:24px}.cs-impact-grid{grid-template-columns:1fr 1fr}.cs-lens-grid{grid-template-columns:1fr 1fr}.cs-stat-callouts{grid-template-columns:1fr}.cs-next-item,.cs-role-item{grid-template-columns:1fr;gap:6px}.nav-links a{display:none}.cs-bottom{flex-direction:column;align-items:flex-start}footer{flex-direction:column;gap:6px;text-align:center}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="sq" aria-hidden="true"></span> ARINDAM SANYAL</a>
+    <div class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="Arindam-Sanyal-Resume.pdf" download>Resume ↓</a>
+      <a href="mailto:asanyal88@gmail.com" class="cta">Book an Intro ↗</a>
+    </div>
+  </div>
+</nav>
+
+<nav class="section-nav" aria-label="Page sections">
+  <div class="sn-inner">
+    <a href="#s-problem" class="active">The Problem</a>
+    <a href="#s-changed">What Changed</a>
+    <a href="#s-outcome">Outcome</a>
+    <a href="#s-evidence">Evidence</a>
+    <a href="#s-next">Next Steps</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<section class="cs-hero" aria-labelledby="cs-title">
+  <div class="cs-hero-inner">
+    <div class="cs-label">Case Study</div>
+    <h1 class="cs-hero-title" id="cs-title">AI × UX: App to Web</h1>
+  </div>
+</section>
+
+<section class="cs-hero-stats" aria-label="Project overview">
+  <div class="cs-hero-stats-inner">
+    <div class="cs-stat"><div class="cs-stat-k">Year</div><div class="cs-stat-v">2026</div></div>
+    <div class="cs-stat"><div class="cs-stat-k">My Role</div><div class="cs-stat-v">AI Product Design</div><div class="cs-stat-s">Systems + product</div></div>
+    <div class="cs-stat"><div class="cs-stat-k">Scope</div><div class="cs-stat-v">App → Web</div><div class="cs-stat-s">Design system translation</div></div>
+    <div class="cs-stat"><div class="cs-stat-k">Focus</div><div class="cs-stat-v">AI-assisted workflow</div><div class="cs-stat-s">Context-first handoff</div></div>
+  </div>
+</section>
+
+<section class="cs-context">
+  <div class="cs-context-inner">
+    <div class="cs-context-label">Context</div>
+    <p class="cs-context-text">The challenge wasn’t just generating screens — it was making AI output produce valid product experiences that matched the real design system, developer handoff and brand logic from the start.</p>
+  </div>
+</section>
+
+<section class="cs-impact-section">
+  <div class="cs-impact-grid">
+    <div class="cs-metric"><div class="cs-metric-num"><b>~70%</b></div><div class="cs-metric-label">Faster app-to-web conversion using a design-system-aware workflow</div></div>
+    <div class="cs-metric"><div class="cs-metric-num"><b>95%</b></div><div class="cs-metric-label">Variable-binding coverage when the AI is grounded in real DS context</div></div>
+    <div class="cs-metric"><div class="cs-metric-num"><b>72%</b></div><div class="cs-metric-label">Less credit usage by reducing noisy, invalid generated outputs</div></div>
+    <div class="cs-metric"><div class="cs-metric-num"><b>285</b></div><div class="cs-metric-label">Supported design system components used in production-ready outputs</div></div>
+  </div>
+  <div class="cs-impact-meta">
+    <div>
+      <div class="cs-meta-lbl">Problem</div>
+      <div class="cs-meta-item">AI ignored the system and created generic layers</div>
+      <div class="cs-meta-item">Developer handoff broke down</div>
+      <div class="cs-meta-item">Outputs were visually plausible but structurally wrong</div>
+    </div>
+    <div>
+      <div class="cs-meta-lbl">What changed</div>
+      <div class="cs-meta-item">Embedded DS logic and token context</div>
+      <div class="cs-meta-item">Bound layers to real product variables</div>
+      <div class="cs-meta-item">Kept the designer in the loop with suggestion-first flows</div>
+    </div>
+    <div>
+      <div class="cs-meta-lbl">Outcome</div>
+      <div class="cs-meta-item">Production-ready layouts from system-aware AI</div>
+      <div class="cs-meta-item">Faster translation across platforms</div>
+      <div class="cs-meta-item">Confidence in real-world adoption</div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-sections">
+  <section class="cs-section" id="s-problem">
+    <div class="cs-sec-label">The Problem</div>
+    <div>
+      <p class="cs-intro">Generative tools were producing visually polished output without respecting the underlying product architecture. The result was attractive mockups that failed real-world design and engineering constraints.</p>
+      <div class="cs-role-list">
+        <div class="cs-role-item"><div class="cs-role-title">System drift</div><div class="cs-role-desc">AI ignored the design system, layout rules and variable contracts that developers rely on.</div></div>
+        <div class="cs-role-item"><div class="cs-role-title">Handoff failure</div><div class="cs-role-desc">The generated layers were not mapped to real components and had no usable implementation logic.</div></div>
+        <div class="cs-role-item"><div class="cs-role-title">Low trust</div><div class="cs-role-desc">Teams saw the output as interesting but not actionable, leading to slow adoption.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section" id="s-changed">
+    <div class="cs-sec-label">What Changed</div>
+    <div>
+      <p class="cs-intro">The product principle became simple: AI should act as a design accelerator, not a replacement for system knowledge. We anchored the model to DS tokens, component grammar and platform-specific context.</p>
+      <div class="cs-role-list">
+        <div class="cs-role-item"><div class="cs-role-title">Context-first prompting</div><div class="cs-role-desc">The model was grounded in the real system before it generated anything.</div></div>
+        <div class="cs-role-item"><div class="cs-role-title">Variable-aware structure</div><div class="cs-role-desc">Generated layers were tied to actual properties and naming conventions instead of generic shapes.</div></div>
+        <div class="cs-role-item"><div class="cs-role-title">Designer-in-the-loop</div><div class="cs-role-desc">The workflow was suggestion-first and review-driven, preserving trust and intent.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section" id="s-outcome">
+    <div class="cs-sec-label">Outcome</div>
+    <div>
+      <p class="cs-intro">This made AI output usable for real product work rather than just concept exploration. The gap between concept and implementation narrowed dramatically.</p>
+      <div class="cs-lens-grid">
+        <div class="cs-lens"><div class="cs-lens-icon">AI</div><div class="cs-lens-title">Context-first</div><div class="cs-lens-q">The model knows the system before it tries to generate.</div></div>
+        <div class="cs-lens"><div class="cs-lens-icon">DS</div><div class="cs-lens-title">Component fit</div><div class="cs-lens-q">Generated UI aligns with actual design system building blocks.</div></div>
+        <div class="cs-lens"><div class="cs-lens-icon">→</div><div class="cs-lens-title">Translation</div><div class="cs-lens-q">App to web conversion becomes structurally coherent.</div></div>
+        <div class="cs-lens"><div class="cs-lens-icon">✓</div><div class="cs-lens-title">Trust</div><div class="cs-lens-q">Designers can confidently review and adopt the output.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section" id="s-evidence">
+    <div class="cs-sec-label">Evidence</div>
+    <div>
+      <table class="cs-outcomes-table">
+        <thead>
+          <tr><th>Signal</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Design system fit</td><td class="cs-outcome-val">High component coverage and stronger variable mapping.</td></tr>
+          <tr><td>Workflow impact</td><td class="cs-outcome-val">Faster conversion from mockup to reusable product screens.</td></tr>
+          <tr><td>Operational value</td><td class="cs-outcome-val">Reduced noise, reduced rework and more trusted AI output.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cs-section" id="s-next">
+    <div class="cs-sec-label">Next Steps</div>
+    <div class="cs-next-grid">
+      <div class="cs-next-item"><div class="cs-next-num">01</div><div><div class="cs-next-title">Rollout to more journeys</div><div class="cs-next-body">Bring the same system-aware workflow to more product domains and global teams.</div></div></div>
+      <div class="cs-next-item"><div class="cs-next-num">02</div><div><div class="cs-next-title">Expand DS grounding</div><div class="cs-next-body">Use richer context models to support more product scenarios and edge cases.</div></div></div>
+      <div class="cs-next-item"><div class="cs-next-num">03</div><div><div class="cs-next-title">Keep the human decision layer</div><div class="cs-next-body">AI should suggest, not replace, design judgement and product intent.</div></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="cs-bottom">
+  <div class="cs-prev-next"><a href="katim-messenger-case-study.html">← Previous case study</a></div>
+  <a class="cs-cta-full" href="index.html#work">Back to work →</a>
+</div>
+</main>
+
+<footer>
+  <div class="fl">© 2026 Arindam Sanyal</div>
+  <div class="fr">Pune, India</div>
+</footer>
+</body>
+</html>
